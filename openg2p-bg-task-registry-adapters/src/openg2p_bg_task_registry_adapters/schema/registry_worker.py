@@ -8,7 +8,13 @@ class G2PRegistryWorkerPayload(G2PRegistryPayload):
     name: Optional[str] = None
     email: Optional[str] = None
     phone: Optional[str] = None
-    province_id: Optional[int] = None
-    district_id: Optional[int] = None
-    constituency_id: Optional[int] = None
-    ward_id: Optional[int] = None
+
+    province_code: Optional[str] = None
+    district_code: Optional[str] = None
+    constituency_code: Optional[str] = None
+    ward_code: Optional[str] = None
+
+    province_name: Optional[str] = None
+    district_name: Optional[str] = None
+    constituency_name: Optional[str] = None
+    ward_name: Optional[str] = None

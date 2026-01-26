@@ -141,10 +141,14 @@ class RegistryWorker(RegistryInterface):
                 name=worker["name"],
                 email=worker["email"],
                 phone=worker["phone"],
-                province_id=worker["province_id"],
-                district_id=worker["district_id"],
-                constituency_id=worker["constituency_id"],
-                ward_id=worker["ward_id"],
+                province_code=worker["province_code"],
+                district_code=worker["district_code"],
+                constituency_code=worker["constituency_code"],
+                ward_code=worker["ward_code"],
+                province_name=worker["province_name"],
+                district_name=worker["district_name"],
+                constituency_name=worker["constituency_name"],
+                ward_name=worker["ward_name"],
             )
             for worker in worker_search_results
         ] if worker_search_results else []
