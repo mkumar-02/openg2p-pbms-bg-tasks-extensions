@@ -29,8 +29,7 @@ from ..schema import (
     G2PRegistryWorkerPayload,
 )
 
-_logger = logging.getLogger(_config.logging_default_logger_name)
-
+_logger = logging.getLogger("zambia_bg_task_registry_workers")
 
 class RegistryWorker(RegistryInterface):
     """Fetches worker data and computes summary statistics"""
