@@ -1,6 +1,6 @@
 from openg2p_pbms_models.models import G2PRegistry
-from sqlalchemy import String
-from sqlalchemy.orm import mapped_column, ForeignKey
+from sqlalchemy import String, Integer
+from sqlalchemy.orm import mapped_column
 
 
 class G2PRegistryWorker(G2PRegistry):
@@ -19,12 +19,12 @@ class G2PRegistryWorker(G2PRegistry):
     constituency_name = mapped_column(String, nullable=True)
     ward_name = mapped_column(String, nullable=True)
 
-class G2PWorkerIds(G2PRegistry):
+class G2PWorkerID(G2PRegistry):
     __tablename__ = "g2p_reg_id"
 
-    id_type = mapped_column(ForeignKey("g2p_id_type.id"), nullable=False)
-    value = mapped_column(String, nullable=False)
-    partner_id = mapped_column(ForeignKey("g2p_registry_worker.id"), nullable=False)
+    partner_id = mapped_column(Integer, nullable=False)
+    id_type = mapped_column(Integer, nullable=False)
+    value = mapped_column(String(100), nullable=False)
     
 class G2PWorkerIdType(G2PRegistry):
     __tablename__ = "g2p_id_type"

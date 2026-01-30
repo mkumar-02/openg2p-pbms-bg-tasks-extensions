@@ -17,7 +17,7 @@ from ..interface import RegistryInterface
 from ..models import (
     BeneficiaryListSummaryWorker as BeneficiaryListSummaryWorkerModel,
     G2PRegistryWorker,
-    G2PWorkerIds,
+    G2PWorkerID,
     G2PWorkerIdType,
 )
 from ..schema import (
@@ -144,17 +144,16 @@ class RegistryWorker(RegistryInterface):
         for worker in worker_search_results:
 
             _logger.info("=====> worker: %s", worker)
-            nrc_number = await sr_session.execute(
-                select(G2PWorkerIds.value).where(
-                    G2PWorkerIds.partner_id == worker["id"]
-                ).join(G2PWorkerIdType, G2PWorkerIds.id_type == G2PWorkerIdType.id).where(
-                    G2PWorkerIdType.name == "NRC"
-                ).one_or_none()
+            nrc_number_query = await sr_session.execute(
+                select(G2PWorkerID.value)
+                .join(G2PWorkerIdType, G2PWorkerID.id_type == G2PWorkerIdType.id)
+                .where(G2PWorkerID.partner_id == worker["id"])
+                .where(G2PWorkerIdType.name == "NRC")
             )
 
-            _logger.info("=====> nrc_number: %s", nrc_number)
+            _logger.info("=====> nrc_number_query: %s", nrc_number_query)
 
-            nrc_number = nrc_number.scalar_one_or_none() if nrc_number else None
+            nrc_number = nrc_number_query.scalar_one_or_none()
 
             _logger.info("=====> final nrc_number: %s", nrc_number)
             
