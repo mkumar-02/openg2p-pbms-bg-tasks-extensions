@@ -17,6 +17,8 @@ from ..interface import RegistryInterface
 from ..models import (
     BeneficiaryListSummaryWorker as BeneficiaryListSummaryWorkerModel,
     G2PRegistryWorker,
+    G2PWorkerIds,
+    G2PWorkerIdType,
 )
 from ..schema import (
     BeneficiaryListSummary,
@@ -24,6 +26,8 @@ from ..schema import (
     BeneficiaryListSummaryWorkerPayload,
     G2PRegistryWorkerPayload,
 )
+
+_logger = logging.getLogger(_config.logging_default_logger_name)
 
 
 class RegistryWorker(RegistryInterface):
@@ -134,24 +138,45 @@ class RegistryWorker(RegistryInterface):
         total_beneficiary_count: int = await self._get_total_beneficiary_count(
             sr_session, beneficiary_list_id, registrant_ids, search_query
         )
-        beneficiaries = [
-            G2PRegistryWorkerPayload(
-                id=worker["id"],
-                link_registry_id=worker["link_registry_id"],
-                name=worker["name"],
-                email=worker["email"],
-                phone=worker["phone"],
-                province_code=worker["province_code"],
-                district_code=worker["district_code"],
-                constituency_code=worker["constituency_code"],
-                ward_code=worker["ward_code"],
-                province_name=worker["province_name"],
-                district_name=worker["district_name"],
-                constituency_name=worker["constituency_name"],
-                ward_name=worker["ward_name"],
+
+        beneficiaries: List[G2PRegistryWorkerPayload] = []
+
+        for worker in worker_search_results:
+
+            _logger.info("=====> worker: %s", worker)
+            nrc_number = await sr_session.execute(
+                select(G2PWorkerIds.value).where(
+                    G2PWorkerIds.partner_id == worker["id"]
+                ).join(G2PWorkerIdType, G2PWorkerIds.id_type == G2PWorkerIdType.id).where(
+                    G2PWorkerIdType.name == "NRC"
+                ).one_or_none()
             )
-            for worker in worker_search_results
-        ] if worker_search_results else []
+
+            _logger.info("=====> nrc_number: %s", nrc_number)
+
+            nrc_number = nrc_number.scalar_one_or_none() if nrc_number else None
+
+            _logger.info("=====> final nrc_number: %s", nrc_number)
+            
+
+            beneficiaries.append(
+                G2PRegistryWorkerPayload(
+                    id=worker["id"],
+                    link_registry_id=worker["link_registry_id"],
+                    name=worker["name"],
+                    phone=worker["phone"],
+                    province_code=worker["province_code"],
+                    district_code=worker["district_code"],
+                    constituency_code=worker["constituency_code"],
+                    ward_code=worker["ward_code"],
+                    province_name=worker["province_name"],
+                    district_name=worker["district_name"],
+                    constituency_name=worker["constituency_name"],
+                    ward_name=worker["ward_name"],
+                    nrc_number=nrc_number,
+                    amount=0.0,
+                )
+            )
 
         return BeneficiarySearchResponsePayload(
             total_beneficiary_count=total_beneficiary_count,

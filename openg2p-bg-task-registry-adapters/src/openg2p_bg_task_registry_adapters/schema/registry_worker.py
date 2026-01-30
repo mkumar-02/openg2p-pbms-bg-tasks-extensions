@@ -6,8 +6,8 @@ from .registry import G2PRegistryPayload
 class G2PRegistryWorkerPayload(G2PRegistryPayload):
     link_registry_id: Optional[int] = None
     name: Optional[str] = None
-    email: Optional[str] = None
     phone: Optional[str] = None
+    nrc_number: Optional[str] = None
 
     province_code: Optional[str] = None
     district_code: Optional[str] = None
@@ -18,3 +18,5 @@ class G2PRegistryWorkerPayload(G2PRegistryPayload):
     district_name: Optional[str] = None
     constituency_name: Optional[str] = None
     ward_name: Optional[str] = None
+
+    amount: Optional[float] = None

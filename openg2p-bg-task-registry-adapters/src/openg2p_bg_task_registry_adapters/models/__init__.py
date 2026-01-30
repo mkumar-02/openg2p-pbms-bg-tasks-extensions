@@ -1,5 +1,5 @@
 from .registry_type import G2PRegistryType
-from .registry_worker import G2PRegistryWorker
+from .registry_worker import G2PRegistryWorker, G2PWorkerIds, G2PWorkerIdType
 from .registry_monthly_attendance import G2PRegistryMonthlyAttendance
 from .registry_monthly_availability import G2PRegistryMonthlyAvailability
 from .beneficiary_list_summary_worker import BeneficiaryListSummaryWorker
