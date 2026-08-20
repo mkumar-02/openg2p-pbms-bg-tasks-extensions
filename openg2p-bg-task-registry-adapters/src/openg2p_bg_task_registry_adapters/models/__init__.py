@@ -1,5 +1,7 @@
-from .registry_type import G2PRegistryType
+from .registry_type import G2PRegistryType, get_registry_table_name
 from .register_household import G2PRegisterHousehold
 from .registry_farmer import G2PFarmerRegistry
+from .registry_individual import G2PRegisterIndividual
 from .beneficiary_list_summary_farmer import BeneficiaryListSummaryFarmer
 from .beneficiary_list_summary_household import BeneficiaryListSummaryHousehold
+from .beneficiary_list_summary_individual import BeneficiaryListSummaryIndividual
