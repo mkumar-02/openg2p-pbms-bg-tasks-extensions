@@ -4,31 +4,29 @@ from sqlalchemy.orm import mapped_column
 
 
 class BeneficiaryListSummaryHousehold(BeneficiaryListSummary):
+    """Summary stats for Farmer Registry households."""
+
     __tablename__ = "beneficiary_list_summary_household"
 
-    size_children_u5_q1 = mapped_column(Float, nullable=True, default=0)
-    size_children_u5_q2 = mapped_column(Float, nullable=True, default=0)
-    size_children_u5_q3 = mapped_column(Float, nullable=True, default=0)
-    size_children_u5_mean = mapped_column(Float, nullable=True, default=0)
-    size_children_u5_units = mapped_column(String, nullable=False, default="persons")
+    size_of_group_q1 = mapped_column(Float, nullable=True, default=0)
+    size_of_group_q2 = mapped_column(Float, nullable=True, default=0)
+    size_of_group_q3 = mapped_column(Float, nullable=True, default=0)
+    size_of_group_mean = mapped_column(Float, nullable=True, default=0)
+    size_of_group_units = mapped_column(String, nullable=False, default="persons")
 
-    size_elderly_q1 = mapped_column(Float, nullable=True, default=0)
-    size_elderly_q2 = mapped_column(Float, nullable=True, default=0)
-    size_elderly_q3 = mapped_column(Float, nullable=True, default=0)
-    size_elderly_mean = mapped_column(Float, nullable=True, default=0)
-    size_elderly_units = mapped_column(String, nullable=False, default="persons")
+    number_of_children_q1 = mapped_column(Float, nullable=True, default=0)
+    number_of_children_q2 = mapped_column(Float, nullable=True, default=0)
+    number_of_children_q3 = mapped_column(Float, nullable=True, default=0)
+    number_of_children_mean = mapped_column(Float, nullable=True, default=0)
+    number_of_children_units = mapped_column(String, nullable=False, default="persons")
 
-    rooms_count_q1 = mapped_column(Float, nullable=True, default=0)
-    rooms_count_q2 = mapped_column(Float, nullable=True, default=0)
-    rooms_count_q3 = mapped_column(Float, nullable=True, default=0)
-    rooms_count_mean = mapped_column(Float, nullable=True, default=0)
-    rooms_count_units = mapped_column(String, nullable=False, default="rooms")
-
-    overcrowding_indicator_q1 = mapped_column(Float, nullable=True, default=0)
-    overcrowding_indicator_q2 = mapped_column(Float, nullable=True, default=0)
-    overcrowding_indicator_q3 = mapped_column(Float, nullable=True, default=0)
-    overcrowding_indicator_mean = mapped_column(Float, nullable=True, default=0)
-    overcrowding_indicator_units = mapped_column(String, nullable=False, default="ratio")
+    number_of_elderly_members_q1 = mapped_column(Float, nullable=True, default=0)
+    number_of_elderly_members_q2 = mapped_column(Float, nullable=True, default=0)
+    number_of_elderly_members_q3 = mapped_column(Float, nullable=True, default=0)
+    number_of_elderly_members_mean = mapped_column(Float, nullable=True, default=0)
+    number_of_elderly_members_units = mapped_column(
+        String, nullable=False, default="persons"
+    )
 
     entitlement_amount_q1 = mapped_column(JSON, nullable=True)
     entitlement_amount_q2 = mapped_column(JSON, nullable=True)

@@ -5,3 +5,4 @@ from .registry_individual import G2PRegisterIndividual
 from .beneficiary_list_summary_farmer import BeneficiaryListSummaryFarmer
 from .beneficiary_list_summary_household import BeneficiaryListSummaryHousehold
 from .beneficiary_list_summary_individual import BeneficiaryListSummaryIndividual
+from .beneficiary_list_summary_nsr_household import BeneficiaryListSummaryNSRHousehold

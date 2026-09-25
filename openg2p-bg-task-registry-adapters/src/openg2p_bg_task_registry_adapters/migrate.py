@@ -2,6 +2,7 @@ from .models import (
     BeneficiaryListSummaryFarmer,
     BeneficiaryListSummaryHousehold,
     BeneficiaryListSummaryIndividual,
+    BeneficiaryListSummaryNSRHousehold,
 )
 
 
@@ -10,4 +11,5 @@ def get_models():
         BeneficiaryListSummaryFarmer,
         BeneficiaryListSummaryHousehold,
         BeneficiaryListSummaryIndividual,
+        BeneficiaryListSummaryNSRHousehold,
     ]

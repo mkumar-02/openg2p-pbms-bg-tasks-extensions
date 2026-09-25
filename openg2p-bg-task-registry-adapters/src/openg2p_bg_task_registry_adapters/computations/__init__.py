@@ -1,3 +1,4 @@
 from .register_household import RegisterHousehold
+from .register_nsr_household import RegisterNSRHousehold
 from .registry_farmer import RegistryFarmer
 from .registry_individual import RegistryIndividual

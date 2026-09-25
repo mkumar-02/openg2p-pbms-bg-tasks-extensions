@@ -153,8 +153,8 @@ class RegistryFarmer(RegistryInterface):
         search_query,
         page=1,
         page_size=10,
-        order_by="id asc",
-    ) -> BeneficiarySearchResponsePayload:
+        order_by="internal_record_id asc",
+    ):
         registrant_details = await bg_task_session.execute(
             select(BeneficiaryListDetails.registrant_details).where(
                 BeneficiaryListDetails.beneficiary_list_id == beneficiary_list_id
@@ -205,13 +205,11 @@ class RegistryFarmer(RegistryInterface):
             ]
 
         response_payload = BeneficiarySearchResponsePayload(
-            total_beneficiary_count=total_beneficiary_count,
-            page=page,
-            page_size=page_size,
+            beneficiary_count=len(beneficiaries),
             beneficiaries=beneficiaries,
         )
 
-        return response_payload
+        return response_payload, total_beneficiary_count
 
     @cache(expire=120, key_builder=beneficiary_count_key_builder)
     async def _get_total_beneficiary_count(

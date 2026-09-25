@@ -1,9 +1,11 @@
 from openg2p_pbms_models.models import G2PRegistry
-from sqlalchemy import JSON, Boolean, DateTime, Integer, Numeric, String
+from sqlalchemy import JSON, Boolean, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 
 class G2PRegisterHousehold(G2PRegistry):
+    """Farmer Registry household (g2p_register_households)."""
+
     __tablename__ = "g2p_register_households"
 
     # G2PRegister identity fields
@@ -26,37 +28,11 @@ class G2PRegisterHousehold(G2PRegistry):
     geo_lowest_level_value_id: Mapped[str] = mapped_column(String, nullable=True)
     geo_code_hierarchy_json: Mapped[dict] = mapped_column(JSON, nullable=True)
 
-    # Household head
-    household_head_internal_record_id: Mapped[str] = mapped_column(String, nullable=True)
-    household_head_name: Mapped[str] = mapped_column(String, nullable=True)
-    headship_type: Mapped[str] = mapped_column(String, nullable=True)
-
-    # Composition
-    size_total: Mapped[int] = mapped_column(Integer, nullable=True)
-    size_adults: Mapped[int] = mapped_column(Integer, nullable=True)
-    size_children_u5: Mapped[int] = mapped_column(Integer, nullable=True)
-    size_school_age: Mapped[int] = mapped_column(Integer, nullable=True)
-    size_elderly: Mapped[int] = mapped_column(Integer, nullable=True)
+    # Farmer household domain fields (farmer-registry 1.2)
+    household_head: Mapped[str] = mapped_column(String, nullable=True)
+    size_of_group: Mapped[int] = mapped_column(Integer, nullable=True)
+    number_of_children: Mapped[int] = mapped_column(Integer, nullable=True)
+    number_of_elderly_members: Mapped[int] = mapped_column(Integer, nullable=True)
     number_of_female_members: Mapped[int] = mapped_column(Integer, nullable=True)
     number_of_male_members: Mapped[int] = mapped_column(Integer, nullable=True)
-    elderly_member_present: Mapped[bool] = mapped_column(Boolean, nullable=True)
-
-    # Dwelling
-    dwelling_type: Mapped[str] = mapped_column(String, nullable=True)
-    roof_material: Mapped[str] = mapped_column(String, nullable=True)
-    wall_material: Mapped[str] = mapped_column(String, nullable=True)
-    floor_material: Mapped[str] = mapped_column(String, nullable=True)
-    tenure_status: Mapped[str] = mapped_column(String, nullable=True)
-    rooms_count: Mapped[int] = mapped_column(Integer, nullable=True)
-    overcrowding_indicator: Mapped[float] = mapped_column(Numeric, nullable=True)
-
-    # Utilities
-    water_source_type: Mapped[str] = mapped_column(String, nullable=True)
-    water_distance_minutes: Mapped[int] = mapped_column(Integer, nullable=True)
-    sanitation_type: Mapped[str] = mapped_column(String, nullable=True)
-    lighting_source: Mapped[str] = mapped_column(String, nullable=True)
-    cooking_fuel_type: Mapped[str] = mapped_column(String, nullable=True)
-    mobile_phone_type: Mapped[str] = mapped_column(String, nullable=True)
-
-    husband_dead: Mapped[bool] = mapped_column(Boolean, nullable=True)
-    husband_death_date: Mapped[DateTime] = mapped_column(DateTime, nullable=True)
+    other_land_owner: Mapped[bool] = mapped_column(Boolean, nullable=True)

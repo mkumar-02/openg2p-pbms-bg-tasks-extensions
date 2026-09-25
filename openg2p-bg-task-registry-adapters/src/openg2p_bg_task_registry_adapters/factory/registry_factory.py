@@ -2,6 +2,7 @@ from openg2p_bg_task_models.errors import BGTaskErrorCodes, BGTaskException
 
 from ..computations import (
     RegisterHousehold,
+    RegisterNSRHousehold,
     RegistryFarmer,
     RegistryIndividual,
 )
@@ -18,11 +19,10 @@ class RegistryFactory:
     ) -> RegistryInterface:
         if target_registry == G2PRegistryType.FARMER.value:
             return RegistryFarmer()
-        elif target_registry in (
-            G2PRegistryType.HOUSEHOLDS.value,
-            G2PRegistryType.HOUSEHOLD.value,
-        ):
+        elif target_registry == G2PRegistryType.HOUSEHOLDS.value:
             return RegisterHousehold()
+        elif target_registry == G2PRegistryType.HOUSEHOLD.value:
+            return RegisterNSRHousehold()
         elif target_registry == G2PRegistryType.INDIVIDUAL.value:
             return RegistryIndividual()
         else:
